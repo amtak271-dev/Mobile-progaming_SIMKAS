@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'config/supabase_config.dart';
 import 'pages/location_page.dart';
+import 'pages/target_tabungan_page.dart';
 
 // =====================================================
 // WARNA SIMKAS
@@ -953,10 +954,12 @@ class _DashboardPageState extends State<DashboardPage> {
   bool isLoading = true;
   String? loadError;
   String selectedFilter = 'Semua';
+  int currentNavIndex = 0;
 
   List<Map<String, dynamic>> wallets = [];
   List<Map<String, dynamic>> recentTransactions = [];
   List<Map<String, dynamic>> targets = [];
+  List<Map<String, dynamic>> targetDepositRows = [];
   Map<String, String> categoryNames = {};
   Map<String, double> walletBalances = {};
   Map<String, double> targetDeposits = {};
@@ -1110,6 +1113,7 @@ class _DashboardPageState extends State<DashboardPage> {
         wallets = walletRows;
         recentTransactions = sortedTransactions.take(8).toList();
         targets = targetRows;
+        targetDepositRows = depositRows;
         categoryNames = newCategoryNames;
         walletBalances = newWalletBalances;
         targetDeposits = newTargetDeposits;
@@ -1188,51 +1192,80 @@ class _DashboardPageState extends State<DashboardPage> {
 
     return Scaffold(
       backgroundColor: warmCream,
+      extendBody: true,
       body: SafeArea(
-        child: RefreshIndicator(
-          color: primaryGreen,
-          onRefresh: loadDashboard,
-          child: isLoading
-              ? const Center(
-                  child: CircularProgressIndicator(color: primaryGreen),
-                )
-              : loadError != null
-                  ? _buildError()
-                  : SingleChildScrollView(
+        bottom: false,
+        child: isLoading
+            ? const Center(
+                child: CircularProgressIndicator(color: primaryGreen),
+              )
+            : loadError != null
+                ? RefreshIndicator(
+                    color: primaryGreen,
+                    onRefresh: loadDashboard,
+                    child: SingleChildScrollView(
                       physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.fromLTRB(18, 12, 18, 100),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _buildHeader(firstName, now),
-                          const SizedBox(height: 18),
-                          _buildBalanceCard(),
-                          const SizedBox(height: 22),
-                          _buildSectionTitle('Sumber Dana', trailing: '${wallets.length} Dompet Aktif'),
-                          const SizedBox(height: 11),
-                          _buildWallets(),
-                          const SizedBox(height: 23),
-                          _buildSectionTitle(
-                            'Target Tabungan',
-                            action: 'Lihat Semua',
-                            onAction: () => _showComingSoon('Tabungan'),
-                          ),
-                          const SizedBox(height: 11),
-                          _buildTargets(),
-                          const SizedBox(height: 23),
-                          _buildSectionTitle(
-                            'Transaksi Terbaru',
-                            action: 'Lihat Semua',
-                            onAction: () => _showComingSoon('Riwayat transaksi'),
-                          ),
-                          const SizedBox(height: 10),
-                          _buildTransactionFilters(),
-                          const SizedBox(height: 8),
-                          _buildTransactions(),
-                        ],
+                      child: SizedBox(
+                        height: MediaQuery.of(context).size.height * 0.8,
+                        child: _buildError(),
                       ),
                     ),
-        ),
+                  )
+                : currentNavIndex == 3
+                    ? TargetTabunganView(
+                        supabase: supabase,
+                        targets: targets,
+                        deposits: targetDepositRows,
+                        wallets: wallets,
+                        targetDeposits: targetDeposits,
+                        onRefresh: loadDashboard,
+                        onLogout: logout,
+                        formatMoney: money,
+                        toDouble: toDouble,
+                      )
+                    : RefreshIndicator(
+                        color: primaryGreen,
+                        onRefresh: loadDashboard,
+                        child: SingleChildScrollView(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          padding: const EdgeInsets.fromLTRB(18, 12, 18, 112),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _buildHeader(firstName, now),
+                              const SizedBox(height: 18),
+                              _buildBalanceCard(),
+                              const SizedBox(height: 22),
+                              _buildSectionTitle(
+                                'Sumber Dana',
+                                trailing: '${wallets.length} Dompet Aktif',
+                              ),
+                              const SizedBox(height: 11),
+                              _buildWallets(),
+                              const SizedBox(height: 23),
+                              _buildSectionTitle(
+                                'Target Tabungan',
+                                action: 'Lihat Semua',
+                                onAction: () =>
+                                    setState(() => currentNavIndex = 3),
+                              ),
+                              const SizedBox(height: 11),
+                              _buildTargets(),
+                              const SizedBox(height: 23),
+                              _buildSectionTitle(
+                                'Transaksi Terbaru',
+                                action: 'Lihat Semua',
+                                onAction: () =>
+                                    _showComingSoon('Riwayat transaksi'),
+                              ),
+                              const SizedBox(height: 10),
+                              _buildTransactionFilters(),
+                              const SizedBox(height: 8),
+                              _buildTransactions(),
+                            ],
+                          ),
+                        ),
+                      ),
       ),
       bottomNavigationBar: _buildBottomNavigation(),
     );
@@ -1781,45 +1814,19 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   Widget _buildBottomNavigation() {
-    return NavigationBar(
-      height: 66,
-      backgroundColor: Colors.white,
-      indicatorColor: sageMist,
-      labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-      selectedIndex: 0,
+    return SimkasFloatingNavBar(
+      selectedIndex: currentNavIndex,
       onDestinationSelected: (index) {
         if (index == 0) {
-          loadDashboard();
+          setState(() => currentNavIndex = 0);
         } else if (index == 1) {
           _showComingSoon('Grafik keuangan');
         } else if (index == 2) {
           _showComingSoon('Catat transaksi');
         } else if (index == 3) {
-          _showComingSoon('Tabungan');
+          setState(() => currentNavIndex = 3);
         }
       },
-      destinations: const [
-        NavigationDestination(
-          icon: Icon(Icons.home_outlined),
-          selectedIcon: Icon(Icons.home_rounded),
-          label: 'Beranda',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.bar_chart_outlined),
-          selectedIcon: Icon(Icons.bar_chart_rounded),
-          label: 'Grafik',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.add_circle_outline),
-          selectedIcon: Icon(Icons.add_circle),
-          label: 'Catat',
-        ),
-        NavigationDestination(
-          icon: Icon(Icons.savings_outlined),
-          selectedIcon: Icon(Icons.savings),
-          label: 'Tabungan',
-        ),
-      ],
     );
   }
 
