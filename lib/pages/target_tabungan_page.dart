@@ -1,243 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Shared SIMKAS color tokens aligned with Stitch DESIGN.md.
-class SimkasTokens {
-  static const Color sageGreen = Color(0xFF8FA882);
-  static const Color sageMist = Color(0xFFC7D3C0);
-  static const Color warmCream = Color(0xFFF7F4ED);
-  static const Color warmGold = Color(0xFFC8A96B);
-  static const Color primary = Color(0xFF4E6544);
-  static const Color primaryContainer = Color(0xFFD0EAC0);
-  static const Color onPrimaryContainer = Color(0xFF0C2006);
-  static const Color secondary = Color(0xFF735B25);
-  static const Color secondaryContainer = Color(0xFFFFEFD5);
-  static const Color onSecondaryContainer = Color(0xFF261A00);
-  static const Color surfaceLowest = Color(0xFFFFFFFF);
-  static const Color surfaceLow = Color(0xFFF0F2E9);
-  static const Color surfaceContainer = Color(0xFFE1E3DB);
-  static const Color onSurface = Color(0xFF191C17);
-  static const Color onSurfaceVariant = Color(0xFF454842);
-  static const Color outlineVariant = Color(0xFFC5C7BF);
-  static const Color success = Color(0xFF374D2E);
-  static const Color error = Color(0xFFBA1A1A);
-}
-
-/// Compact 36x36 SIMKAS mark matching the Stitch shared destination header.
-class SimkasHeaderMark extends StatelessWidget {
-  const SimkasHeaderMark({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 36,
-      height: 36,
-      decoration: BoxDecoration(
-        color: SimkasTokens.primary,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      padding: const EdgeInsets.all(7),
-      child: CustomPaint(painter: _SimkasMarkPainter()),
-    );
-  }
-}
-
-class _SimkasMarkPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.save();
-    canvas.scale(size.width / 64, size.height / 64);
-
-    final creamStroke = Paint()
-      ..color = SimkasTokens.warmCream
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 8
-      ..strokeCap = StrokeCap.round;
-
-    final goldStroke = Paint()
-      ..color = SimkasTokens.warmGold
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 8
-      ..strokeCap = StrokeCap.round;
-
-    final goldFill = Paint()
-      ..color = SimkasTokens.warmGold
-      ..style = PaintingStyle.fill;
-
-    final topPath = Path()
-      ..moveTo(44, 16)
-      ..lineTo(26, 16)
-      ..cubicTo(19.3726, 16, 14, 21.3726, 14, 28)
-      ..cubicTo(14, 34.6274, 19.3726, 40, 26, 40)
-      ..lineTo(36, 40);
-
-    final bottomPath = Path()
-      ..moveTo(20, 48)
-      ..lineTo(38, 48)
-      ..cubicTo(44.6274, 48, 50, 42.6274, 50, 36)
-      ..cubicTo(50, 29.3726, 44.6274, 24, 38, 24)
-      ..lineTo(28, 24);
-
-    canvas.drawPath(topPath, creamStroke);
-    canvas.drawPath(bottomPath, goldStroke);
-    canvas.drawCircle(const Offset(46, 16), 4.5, goldFill);
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-/// Shared floating bottom navigation capsule from Stitch.
-class SimkasFloatingNavBar extends StatelessWidget {
-  final int selectedIndex;
-  final ValueChanged<int> onDestinationSelected;
-
-  const SimkasFloatingNavBar({
-    super.key,
-    required this.selectedIndex,
-    required this.onDestinationSelected,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      top: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-        child: Center(
-          heightFactor: 1,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 358),
-            child: Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: SimkasTokens.surfaceLowest,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: SimkasTokens.outlineVariant),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: _NavTabButton(
-                      label: 'Beranda',
-                      icon: Icons.home_outlined,
-                      activeIcon: Icons.home_rounded,
-                      selected: selectedIndex == 0,
-                      onTap: () => onDestinationSelected(0),
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  Expanded(
-                    child: _NavTabButton(
-                      label: 'Grafik',
-                      icon: Icons.analytics_outlined,
-                      activeIcon: Icons.analytics,
-                      selected: selectedIndex == 1,
-                      onTap: () => onDestinationSelected(1),
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  Expanded(
-                    child: _NavTabButton(
-                      label: 'Catat',
-                      icon: Icons.add_circle_outline,
-                      activeIcon: Icons.add_circle,
-                      selected: false,
-                      isPrimaryAction: true,
-                      onTap: () => onDestinationSelected(2),
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  Expanded(
-                    child: _NavTabButton(
-                      label: 'Tabungan',
-                      icon: Icons.savings_outlined,
-                      activeIcon: Icons.savings,
-                      selected: selectedIndex == 3,
-                      onTap: () => onDestinationSelected(3),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _NavTabButton extends StatelessWidget {
-  final String label;
-  final IconData icon;
-  final IconData activeIcon;
-  final bool selected;
-  final bool isPrimaryAction;
-  final VoidCallback onTap;
-
-  const _NavTabButton({
-    required this.label,
-    required this.icon,
-    required this.activeIcon,
-    required this.selected,
-    required this.onTap,
-    this.isPrimaryAction = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final Color backgroundColor;
-    final Color foregroundColor;
-
-    if (isPrimaryAction) {
-      backgroundColor = SimkasTokens.primary;
-      foregroundColor = Colors.white;
-    } else if (selected) {
-      backgroundColor = SimkasTokens.sageMist;
-      foregroundColor = SimkasTokens.onSurface;
-    } else {
-      backgroundColor = Colors.transparent;
-      foregroundColor = SimkasTokens.onSurfaceVariant;
-    }
-
-    return Material(
-      color: backgroundColor,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        hoverColor: isPrimaryAction ? SimkasTokens.success : SimkasTokens.surfaceLow,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                selected ? activeIcon : icon,
-                size: 22,
-                color: foregroundColor,
-              ),
-              const SizedBox(height: 3),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 11,
-                  height: 14 / 11,
-                  fontWeight: FontWeight.w500,
-                  letterSpacing: 0.3,
-                  color: foregroundColor,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
+import '../widgets/simkas_shell.dart';
+export '../widgets/simkas_shell.dart';
 
 /// Target Tabungan screen implemented directly from Stitch TargetTabungan.html.
 class TargetTabunganView extends StatelessWidget {
@@ -285,9 +50,7 @@ class TargetTabunganView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final now = DateTime.now();
-    final periodLabel = '${_shortMonths[now.month - 1]} ${now.year}';
-
+    final palette = SimkasPalette.of(context);
     final totalTarget = targets.fold<double>(
       0,
       (sum, item) => sum + toDouble(item['target_nominal']),
@@ -301,7 +64,7 @@ class TargetTabunganView extends StatelessWidget {
         : ((totalSaved / totalTarget) * 100).clamp(0, 100).round();
 
     return RefreshIndicator(
-      color: SimkasTokens.primary,
+      color: palette.primary,
       onRefresh: onRefresh,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -312,7 +75,10 @@ class TargetTabunganView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildHeader(periodLabel),
+                SimkasAppHeader(
+                  subtitle: 'Target Tabungan',
+                  onLogout: onLogout,
+                ),
                 const SizedBox(height: 18),
                 _buildSummaryCard(
                   context: context,
@@ -321,10 +87,10 @@ class TargetTabunganView extends StatelessWidget {
                   overallPercent: overallPercent,
                 ),
                 const SizedBox(height: 24),
-                _buildSectionHeader(),
+                _buildSectionHeader(palette),
                 const SizedBox(height: 12),
                 if (targets.isEmpty)
-                  _buildEmptyState(context)
+                  _buildEmptyState(context, palette)
                 else
                   ..._buildTargetCards(context),
               ],
@@ -332,109 +98,6 @@ class TargetTabunganView extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-
-  Widget _buildHeader(String periodLabel) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        const Expanded(
-          child: Row(
-            children: [
-              SimkasHeaderMark(),
-              SizedBox(width: 8),
-              Flexible(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'SIMKAS',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 18,
-                        height: 1.0,
-                        fontWeight: FontWeight.w700,
-                        color: SimkasTokens.onSurface,
-                      ),
-                    ),
-                    SizedBox(height: 3),
-                    Text(
-                      'Target Tabungan',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 11,
-                        height: 14 / 11,
-                        fontWeight: FontWeight.w500,
-                        letterSpacing: 0.3,
-                        color: SimkasTokens.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: 8),
-        Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
-                color: SimkasTokens.surfaceLow,
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(color: SimkasTokens.outlineVariant),
-              ),
-              child: Text(
-                periodLabel,
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.25,
-                  color: SimkasTokens.onSurface,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: SimkasTokens.surfaceLowest,
-                shape: BoxShape.circle,
-                border: Border.all(color: SimkasTokens.outlineVariant),
-              ),
-              child: PopupMenuButton<String>(
-                tooltip: 'Menu akun',
-                padding: EdgeInsets.zero,
-                icon: const Icon(
-                  Icons.notifications_none_rounded,
-                  size: 20,
-                  color: SimkasTokens.onSurface,
-                ),
-                onSelected: (value) {
-                  if (value == 'logout') onLogout();
-                },
-                itemBuilder: (_) => const [
-                  PopupMenuItem(
-                    value: 'logout',
-                    child: Row(
-                      children: [
-                        Icon(Icons.logout, size: 18, color: SimkasTokens.error),
-                        SizedBox(width: 9),
-                        Text('Keluar akun'),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ],
     );
   }
 
@@ -541,74 +204,74 @@ class TargetTabunganView extends StatelessWidget {
     );
   }
 
-  Widget _buildSectionHeader() {
+  Widget _buildSectionHeader(SimkasPalette palette) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text(
+        Text(
           'Target Aktif',
           style: TextStyle(
             fontSize: 20,
             height: 26 / 20,
             fontWeight: FontWeight.w600,
             letterSpacing: -0.15,
-            color: SimkasTokens.onSurface,
+            color: palette.onSurface,
           ),
         ),
         Text(
           '${targets.length} Target',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.25,
-            color: SimkasTokens.onSurfaceVariant,
+            color: palette.onSurfaceVariant,
           ),
         ),
       ],
     );
   }
 
-  Widget _buildEmptyState(BuildContext context) {
+  Widget _buildEmptyState(BuildContext context, SimkasPalette palette) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: SimkasTokens.surfaceLowest,
+        color: palette.surfaceLowest,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: SimkasTokens.outlineVariant),
+        border: Border.all(color: palette.outlineVariant),
       ),
       child: Column(
         children: [
           Container(
             width: 48,
             height: 48,
-            decoration: const BoxDecoration(
-              color: SimkasTokens.secondaryContainer,
+            decoration: BoxDecoration(
+              color: palette.secondaryContainer,
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.savings_outlined,
-              color: SimkasTokens.secondary,
+              color: palette.secondary,
               size: 24,
             ),
           ),
           const SizedBox(height: 12),
-          const Text(
+          Text(
             'Belum ada target tabungan',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
-              color: SimkasTokens.onSurface,
+              color: palette.onSurface,
             ),
           ),
           const SizedBox(height: 4),
-          const Text(
+          Text(
             'Buat target dana darurat atau kebutuhan lainnya untuk mulai menabung secara terarah.',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 12,
               height: 16 / 12,
-              color: SimkasTokens.onSurfaceVariant,
+              color: palette.onSurfaceVariant,
             ),
           ),
         ],
@@ -631,6 +294,7 @@ class TargetTabunganView extends StatelessWidget {
     Map<String, dynamic> target,
     int index,
   ) {
+    final palette = SimkasPalette.of(context);
     final id = target['id'].toString();
     final name = (target['nama'] ?? 'Target Tabungan').toString();
     final jenis = (target['jenis'] ?? 'umum').toString().toLowerCase();
@@ -640,19 +304,24 @@ class TargetTabunganView extends StatelessWidget {
         ? 0.0
         : (saved / targetNominal).clamp(0.0, 1.0).toDouble();
     final percent = (progress * 100).round();
-    final visual = _resolveVisualStyle(name: name, jenis: jenis, index: index);
+    final visual = _resolveVisualStyle(
+      palette: palette,
+      name: name,
+      jenis: jenis,
+      index: index,
+    );
 
     return Material(
-      color: SimkasTokens.surfaceLowest,
+      color: palette.surfaceLowest,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(color: SimkasTokens.outlineVariant),
+        side: BorderSide(color: palette.outlineVariant),
       ),
       child: InkWell(
         onTap: () => _openTargetDetailSheet(context, target, visual),
         borderRadius: BorderRadius.circular(20),
-        hoverColor: SimkasTokens.surfaceLow,
-        splashColor: SimkasTokens.surfaceLow,
+        hoverColor: palette.surfaceLow,
+        splashColor: palette.surfaceLow,
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
@@ -686,20 +355,20 @@ class TargetTabunganView extends StatelessWidget {
                                 name,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 16,
                                   height: 22 / 16,
                                   fontWeight: FontWeight.w600,
-                                  color: SimkasTokens.onSurface,
+                                  color: palette.onSurface,
                                 ),
                               ),
                               const SizedBox(height: 2),
                               Text(
                                 _formatDeadline(target['tenggat']),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12,
                                   height: 16 / 12,
-                                  color: SimkasTokens.onSurfaceVariant,
+                                  color: palette.onSurfaceVariant,
                                 ),
                               ),
                             ],
@@ -737,7 +406,7 @@ class TargetTabunganView extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: progress,
                   minHeight: 10,
-                  backgroundColor: SimkasTokens.surfaceContainer,
+                  backgroundColor: palette.surfaceContainer,
                   color: visual.barColor,
                 ),
               ),
@@ -751,12 +420,12 @@ class TargetTabunganView extends StatelessWidget {
                       alignment: Alignment.centerLeft,
                       child: Text(
                         formatMoney(saved),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                           letterSpacing: 0.25,
-                          color: SimkasTokens.onSurface,
-                          fontFeatures: [FontFeature.tabularFigures()],
+                          color: palette.onSurface,
+                          fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
                     ),
@@ -768,11 +437,11 @@ class TargetTabunganView extends StatelessWidget {
                       alignment: Alignment.centerRight,
                       child: Text(
                         'dari ${formatMoney(targetNominal)}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           height: 16 / 12,
-                          color: SimkasTokens.onSurfaceVariant,
-                          fontFeatures: [FontFeature.tabularFigures()],
+                          color: palette.onSurfaceVariant,
+                          fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
                     ),
@@ -787,6 +456,7 @@ class TargetTabunganView extends StatelessWidget {
   }
 
   _TargetVisualStyle _resolveVisualStyle({
+    required SimkasPalette palette,
     required String name,
     required String jenis,
     required int index,
@@ -810,32 +480,32 @@ class TargetTabunganView extends StatelessWidget {
     if (jenis == 'dana darurat') {
       return _TargetVisualStyle(
         icon: icon,
-        iconBg: SimkasTokens.secondaryContainer,
-        iconColor: SimkasTokens.secondary,
-        badgeBg: SimkasTokens.secondaryContainer,
-        badgeText: SimkasTokens.onSecondaryContainer,
-        barColor: SimkasTokens.warmGold,
+        iconBg: palette.secondaryContainer,
+        iconColor: palette.secondary,
+        badgeBg: palette.secondaryContainer,
+        badgeText: palette.onSecondaryContainer,
+        barColor: palette.warmGold,
       );
     }
 
     if (index.isOdd) {
       return _TargetVisualStyle(
         icon: icon,
-        iconBg: SimkasTokens.sageMist,
-        iconColor: SimkasTokens.onSurface,
-        badgeBg: SimkasTokens.sageMist,
-        badgeText: SimkasTokens.onSurface,
-        barColor: SimkasTokens.sageGreen,
+        iconBg: palette.sageMist,
+        iconColor: palette.onSurface,
+        badgeBg: palette.sageMist,
+        badgeText: palette.onSurface,
+        barColor: palette.sageGreen,
       );
     }
 
     return _TargetVisualStyle(
       icon: icon,
-      iconBg: SimkasTokens.primaryContainer,
-      iconColor: SimkasTokens.onPrimaryContainer,
-      badgeBg: SimkasTokens.primaryContainer,
-      badgeText: SimkasTokens.onPrimaryContainer,
-      barColor: SimkasTokens.primary,
+      iconBg: palette.primaryContainer,
+      iconColor: palette.onPrimaryContainer,
+      badgeBg: palette.primaryContainer,
+      badgeText: palette.onPrimaryContainer,
+      barColor: palette.primary,
     );
   }
 

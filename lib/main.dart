@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'config/supabase_config.dart';
 import 'pages/location_page.dart';
+import 'pages/pengaturan_page.dart';
 import 'pages/target_tabungan_page.dart';
 
 // =====================================================
@@ -44,20 +45,39 @@ class SimkasApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'SIMKAS',
-      theme: ThemeData(
-        useMaterial3: true,
-        scaffoldBackgroundColor: warmCream,
-        fontFamily: 'Arial',
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: primaryGreen,
-          primary: primaryGreen,
-          surface: warmCream,
-        ),
-      ),
-      home: const LoadingPage(),
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: SimkasThemeController.themeMode,
+      builder: (context, themeMode, _) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'SIMKAS',
+          themeMode: themeMode,
+          theme: ThemeData(
+            useMaterial3: true,
+            brightness: Brightness.light,
+            scaffoldBackgroundColor: warmCream,
+            fontFamily: 'Arial',
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: primaryGreen,
+              primary: primaryGreen,
+              surface: warmCream,
+            ),
+          ),
+          darkTheme: ThemeData(
+            useMaterial3: true,
+            brightness: Brightness.dark,
+            scaffoldBackgroundColor: SimkasPalette.dark.surface,
+            fontFamily: 'Arial',
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: primaryGreen,
+              brightness: Brightness.dark,
+              primary: primaryGreen,
+              surface: SimkasPalette.dark.surface,
+            ),
+          ),
+          home: const LoadingPage(),
+        );
+      },
     );
   }
 }
@@ -1190,40 +1210,47 @@ class _DashboardPageState extends State<DashboardPage> {
     final firstName = fullName.trim().split(' ').first;
     final now = DateTime.now();
 
+    final palette = SimkasPalette.of(context);
+
     return Scaffold(
-      backgroundColor: warmCream,
+      backgroundColor: palette.surface,
       extendBody: true,
       body: SafeArea(
         bottom: false,
-        child: isLoading
-            ? const Center(
-                child: CircularProgressIndicator(color: primaryGreen),
+        child: currentNavIndex == 4
+            ? PengaturanView(
+                supabase: supabase,
+                onLogout: logout,
               )
-            : loadError != null
-                ? RefreshIndicator(
-                    color: primaryGreen,
-                    onRefresh: loadDashboard,
-                    child: SingleChildScrollView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      child: SizedBox(
-                        height: MediaQuery.of(context).size.height * 0.8,
-                        child: _buildError(),
-                      ),
-                    ),
+            : isLoading
+                ? const Center(
+                    child: CircularProgressIndicator(color: primaryGreen),
                   )
-                : currentNavIndex == 3
-                    ? TargetTabunganView(
-                        supabase: supabase,
-                        targets: targets,
-                        deposits: targetDepositRows,
-                        wallets: wallets,
-                        targetDeposits: targetDeposits,
+                : loadError != null
+                    ? RefreshIndicator(
+                        color: primaryGreen,
                         onRefresh: loadDashboard,
-                        onLogout: logout,
-                        formatMoney: money,
-                        toDouble: toDouble,
+                        child: SingleChildScrollView(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          child: SizedBox(
+                            height: MediaQuery.of(context).size.height * 0.8,
+                            child: _buildError(),
+                          ),
+                        ),
                       )
-                    : RefreshIndicator(
+                    : currentNavIndex == 3
+                        ? TargetTabunganView(
+                            supabase: supabase,
+                            targets: targets,
+                            deposits: targetDepositRows,
+                            wallets: wallets,
+                            targetDeposits: targetDeposits,
+                            onRefresh: loadDashboard,
+                            onLogout: logout,
+                            formatMoney: money,
+                            toDouble: toDouble,
+                          )
+                        : RefreshIndicator(
                         color: primaryGreen,
                         onRefresh: loadDashboard,
                         child: SingleChildScrollView(
@@ -1825,6 +1852,8 @@ class _DashboardPageState extends State<DashboardPage> {
           _showComingSoon('Catat transaksi');
         } else if (index == 3) {
           setState(() => currentNavIndex = 3);
+        } else if (index == 4) {
+          setState(() => currentNavIndex = 4);
         }
       },
     );
