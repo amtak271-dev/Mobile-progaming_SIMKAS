@@ -30,8 +30,18 @@ class TargetTabunganView extends StatelessWidget {
   });
 
   static const List<String> _shortMonths = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-    'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des',
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'Mei',
+    'Jun',
+    'Jul',
+    'Agu',
+    'Sep',
+    'Okt',
+    'Nov',
+    'Des',
   ];
 
   String _formatDeadline(dynamic rawDate) {
@@ -192,7 +202,10 @@ class TargetTabunganView extends StatelessWidget {
               style: FilledButton.styleFrom(
                 backgroundColor: SimkasTokens.primary,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                 ),
@@ -473,7 +486,8 @@ class TargetTabunganView extends StatelessWidget {
       icon = Icons.directions_car_outlined;
     } else if (lowerName.contains('rumah') || lowerName.contains('kos')) {
       icon = Icons.home_outlined;
-    } else if (lowerName.contains('kuliah') || lowerName.contains('pendidikan')) {
+    } else if (lowerName.contains('kuliah') ||
+        lowerName.contains('pendidikan')) {
       icon = Icons.school_outlined;
     }
 
@@ -522,8 +536,9 @@ class TargetTabunganView extends StatelessWidget {
           ? toDouble(existing['target_nominal']).round().toString()
           : '',
     );
-    String selectedJenis =
-        (existing?['jenis'] ?? 'umum').toString().toLowerCase();
+    String selectedJenis = (existing?['jenis'] ?? 'umum')
+        .toString()
+        .toLowerCase();
     if (selectedJenis != 'dana darurat') selectedJenis = 'umum';
     DateTime? selectedDeadline = existing?['tenggat'] != null
         ? DateTime.tryParse(existing!['tenggat'].toString())
@@ -660,16 +675,26 @@ class TargetTabunganView extends StatelessWidget {
                                 final now = DateTime.now();
                                 final picked = await showDatePicker(
                                   context: context,
-                                  initialDate: selectedDeadline ??
-                                      DateTime(now.year, now.month + 3, now.day),
+                                  initialDate:
+                                      selectedDeadline ??
+                                      DateTime(
+                                        now.year,
+                                        now.month + 3,
+                                        now.day,
+                                      ),
                                   firstDate: DateTime(now.year - 1),
                                   lastDate: DateTime(now.year + 20),
                                 );
                                 if (picked != null) {
-                                  setSheetState(() => selectedDeadline = picked);
+                                  setSheetState(
+                                    () => selectedDeadline = picked,
+                                  );
                                 }
                               },
-                              icon: const Icon(Icons.calendar_today_outlined, size: 16),
+                              icon: const Icon(
+                                Icons.calendar_today_outlined,
+                                size: 16,
+                              ),
                               label: Text(
                                 selectedDeadline == null
                                     ? 'Pilih tenggat (opsional)'
@@ -711,10 +736,11 @@ class TargetTabunganView extends StatelessWidget {
                               : () async {
                                   if (!formKey.currentState!.validate()) return;
                                   setSheetState(() => isSaving = true);
-                                  final messenger =
-                                      ScaffoldMessenger.of(parentContext);
+                                  final messenger = ScaffoldMessenger.of(
+                                    parentContext,
+                                  );
                                   try {
-                                    final nominal = double.parse(
+                                    final nominal = int.parse(
                                       amountController.text.replaceAll(
                                         RegExp(r'[^0-9]'),
                                         '',
@@ -757,7 +783,9 @@ class TargetTabunganView extends StatelessWidget {
                                     setSheetState(() => isSaving = false);
                                     messenger.showSnackBar(
                                       SnackBar(
-                                        content: Text('Gagal menyimpan target: $e'),
+                                        content: Text(
+                                          'Gagal menyimpan target: $e',
+                                        ),
                                         backgroundColor: SimkasTokens.error,
                                       ),
                                     );
@@ -775,8 +803,8 @@ class TargetTabunganView extends StatelessWidget {
                             isSaving
                                 ? 'Menyimpan...'
                                 : isEdit
-                                    ? 'Simpan Perubahan'
-                                    : 'Simpan Target',
+                                ? 'Simpan Perubahan'
+                                : 'Simpan Target',
                             style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
@@ -810,16 +838,19 @@ class TargetTabunganView extends StatelessWidget {
         : (saved / targetNominal).clamp(0.0, 1.0).toDouble();
     final percent = (progress * 100).round();
 
-    final targetDepositRows = deposits
-        .where((row) => row['id_target']?.toString() == targetId)
-        .toList()
-      ..sort((a, b) {
-        final dateA = DateTime.tryParse(a['tanggal']?.toString() ?? '') ??
-            DateTime(2000);
-        final dateB = DateTime.tryParse(b['tanggal']?.toString() ?? '') ??
-            DateTime(2000);
-        return dateB.compareTo(dateA);
-      });
+    final targetDepositRows =
+        deposits
+            .where((row) => row['id_target']?.toString() == targetId)
+            .toList()
+          ..sort((a, b) {
+            final dateA =
+                DateTime.tryParse(a['tanggal']?.toString() ?? '') ??
+                DateTime(2000);
+            final dateB =
+                DateTime.tryParse(b['tanggal']?.toString() ?? '') ??
+                DateTime(2000);
+            return dateB.compareTo(dateA);
+          });
 
     await showModalBottomSheet<void>(
       context: parentContext,
@@ -861,7 +892,11 @@ class TargetTabunganView extends StatelessWidget {
                           color: visual.iconBg,
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(visual.icon, color: visual.iconColor, size: 22),
+                        child: Icon(
+                          visual.icon,
+                          color: visual.iconColor,
+                          size: 22,
+                        ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -931,7 +966,9 @@ class TargetTabunganView extends StatelessWidget {
                                     fontSize: 18,
                                     fontWeight: FontWeight.w700,
                                     color: SimkasTokens.onSurface,
-                                    fontFeatures: [FontFeature.tabularFigures()],
+                                    fontFeatures: [
+                                      FontFeature.tabularFigures(),
+                                    ],
                                   ),
                                 ),
                               ),
@@ -946,7 +983,9 @@ class TargetTabunganView extends StatelessWidget {
                                   style: const TextStyle(
                                     fontSize: 12,
                                     color: SimkasTokens.onSurfaceVariant,
-                                    fontFeatures: [FontFeature.tabularFigures()],
+                                    fontFeatures: [
+                                      FontFeature.tabularFigures(),
+                                    ],
                                   ),
                                 ),
                               ),
@@ -1138,7 +1177,9 @@ class TargetTabunganView extends StatelessWidget {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        note.isNotEmpty ? note : 'Setoran tabungan',
+                                        note.isNotEmpty
+                                            ? note
+                                            : 'Setoran tabungan',
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
@@ -1188,11 +1229,22 @@ class TargetTabunganView extends StatelessWidget {
     BuildContext parentContext,
     Map<String, dynamic> target,
   ) async {
+    if (wallets.isEmpty) {
+      ScaffoldMessenger.of(parentContext).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Buat dompet dahulu lewat Beranda → Sumber Dana → Kelola +.',
+          ),
+        ),
+      );
+      return;
+    }
     final amountController = TextEditingController();
     final noteController = TextEditingController();
     final formKey = GlobalKey<FormState>();
-    String? selectedWalletId =
-        wallets.isNotEmpty ? wallets.first['id'].toString() : null;
+    String? selectedWalletId = wallets.isNotEmpty
+        ? wallets.first['id'].toString()
+        : null;
     bool isSaving = false;
 
     await showModalBottomSheet<void>(
@@ -1261,7 +1313,9 @@ class TargetTabunganView extends StatelessWidget {
                       const SizedBox(height: 10),
                       Wrap(
                         spacing: 8,
-                        children: [100000, 250000, 500000, 1000000].map((preset) {
+                        children: [100000, 250000, 500000, 1000000].map((
+                          preset,
+                        ) {
                           return ActionChip(
                             label: Text(formatMoney(preset)),
                             backgroundColor: SimkasTokens.surfaceLowest,
@@ -1286,7 +1340,9 @@ class TargetTabunganView extends StatelessWidget {
                             final id = wallet['id'].toString();
                             return DropdownMenuItem(
                               value: id,
-                              child: Text((wallet['nama'] ?? 'Dompet').toString()),
+                              child: Text(
+                                (wallet['nama'] ?? 'Dompet').toString(),
+                              ),
                             );
                           }).toList(),
                           onChanged: (value) {
@@ -1313,30 +1369,33 @@ class TargetTabunganView extends StatelessWidget {
                                   if (!formKey.currentState!.validate()) return;
                                   setSheetState(() => isSaving = true);
                                   try {
-                                    final nominal = double.parse(
+                                    final nominal = int.parse(
                                       amountController.text.replaceAll(
                                         RegExp(r'[^0-9]'),
                                         '',
                                       ),
                                     );
                                     final note = noteController.text.trim();
-                                    await supabase.from('setoran_target').insert({
-                                      'id_target': target['id'],
-                                      'id_dompet': ?selectedWalletId,
-                                      'nominal': nominal,
-                                      'tanggal': DateTime.now()
-                                          .toIso8601String()
-                                          .split('T')
-                                          .first,
-                                      if (note.isNotEmpty) 'catatan': note,
-                                    });
+                                    await supabase
+                                        .from('setoran_target')
+                                        .insert({
+                                          'id_target': target['id'],
+                                          'id_dompet': ?selectedWalletId,
+                                          'nominal': nominal,
+                                          'tanggal': DateTime.now()
+                                              .toIso8601String()
+                                              .split('T')
+                                              .first,
+                                          if (note.isNotEmpty) 'catatan': note,
+                                        });
                                     if (sheetContext.mounted) {
                                       Navigator.pop(sheetContext);
                                     }
                                     await onRefresh();
                                     if (parentContext.mounted) {
-                                      ScaffoldMessenger.of(parentContext)
-                                          .showSnackBar(
+                                      ScaffoldMessenger.of(
+                                        parentContext,
+                                      ).showSnackBar(
                                         const SnackBar(
                                           content: Text(
                                             'Setoran tabungan berhasil dicatat.',
@@ -1348,10 +1407,13 @@ class TargetTabunganView extends StatelessWidget {
                                   } catch (e) {
                                     setSheetState(() => isSaving = false);
                                     if (parentContext.mounted) {
-                                      ScaffoldMessenger.of(parentContext)
-                                          .showSnackBar(
+                                      ScaffoldMessenger.of(
+                                        parentContext,
+                                      ).showSnackBar(
                                         SnackBar(
-                                          content: Text('Gagal mencatat setoran: $e'),
+                                          content: Text(
+                                            'Gagal mencatat setoran: $e',
+                                          ),
                                           backgroundColor: SimkasTokens.error,
                                         ),
                                       );

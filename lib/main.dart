@@ -1,3 +1,6 @@
+import 'data_simkas.dart';
+import 'pages/keuangan.dart';
+import 'buku.dart';
 
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -29,9 +32,9 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Supabase.initialize(
-  url: SupabaseConfig.supabaseUrl,
-  publishableKey: SupabaseConfig.supabasePublishableKey,
-);
+    url: SupabaseConfig.supabaseUrl,
+    publishableKey: SupabaseConfig.supabasePublishableKey,
+  );
 
   runApp(const SimkasApp());
 }
@@ -89,10 +92,7 @@ class SimkasApp extends StatelessWidget {
 class SimkasLogo extends StatelessWidget {
   final double size;
 
-  const SimkasLogo({
-    super.key,
-    this.size = 55,
-  });
+  const SimkasLogo({super.key, this.size = 55});
 
   @override
   Widget build(BuildContext context) {
@@ -180,10 +180,7 @@ class _LoadingPageState extends State<LoadingPage> {
             const SizedBox(height: 5),
             const Text(
               'Manajemen Keuangan Pribadi',
-              style: TextStyle(
-                color: Colors.black54,
-                fontSize: 12,
-              ),
+              style: TextStyle(color: Colors.black54, fontSize: 12),
             ),
             const SizedBox(height: 55),
             SizedBox(
@@ -198,10 +195,7 @@ class _LoadingPageState extends State<LoadingPage> {
             const SizedBox(height: 12),
             const Text(
               'Menyiapkan catatan keuanganmu...',
-              style: TextStyle(
-                color: Colors.black54,
-                fontSize: 11,
-              ),
+              style: TextStyle(color: Colors.black54, fontSize: 11),
             ),
           ],
         ),
@@ -255,9 +249,7 @@ class _LoginPageState extends State<LoginPage> {
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(
-          builder: (_) => LocationPage(
-            onContinue: () => const DashboardPage(),
-          ),
+          builder: (_) => LocationPage(onContinue: () => const DashboardPage()),
         ),
         (route) => false,
       );
@@ -265,10 +257,7 @@ class _LoginPageState extends State<LoginPage> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(e.message),
-          backgroundColor: errorRed,
-        ),
+        SnackBar(content: Text(e.message), backgroundColor: errorRed),
       );
     } catch (e) {
       if (!mounted) return;
@@ -302,9 +291,7 @@ class _LoginPageState extends State<LoginPage> {
                   vertical: 35,
                 ),
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    maxWidth: 1050,
-                  ),
+                  constraints: const BoxConstraints(maxWidth: 1050),
                   child: isDesktop
                       ? Row(
                           children: [
@@ -345,10 +332,7 @@ class _LoginPageState extends State<LoginPage> {
         const SizedBox(height: 6),
         const Text(
           'Manajemen Keuangan Pribadi',
-          style: TextStyle(
-            fontSize: 13,
-            color: Colors.black54,
-          ),
+          style: TextStyle(fontSize: 13, color: Colors.black54),
         ),
       ],
     );
@@ -375,10 +359,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
                 Text(
                   'Keuangan Pribadi',
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: Colors.black54,
-                  ),
+                  style: TextStyle(fontSize: 10, color: Colors.black54),
                 ),
               ],
             ),
@@ -396,10 +377,7 @@ class _LoginPageState extends State<LoginPage> {
         const SizedBox(height: 8),
         const Text(
           'Masuk untuk mencatat dan mengelola target tabunganmu.',
-          style: TextStyle(
-            fontSize: 12,
-            color: Colors.black54,
-          ),
+          style: TextStyle(fontSize: 12, color: Colors.black54),
         ),
         const SizedBox(height: 28),
         Container(
@@ -423,10 +401,7 @@ class _LoginPageState extends State<LoginPage> {
               children: [
                 const Text(
                   'Alamat Email',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 8),
                 TextFormField(
@@ -449,34 +424,32 @@ class _LoginPageState extends State<LoginPage> {
                 const SizedBox(height: 20),
                 const Text(
                   'Kata Sandi',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 8),
                 TextFormField(
                   controller: passwordController,
                   obscureText: obscurePassword,
-                  decoration: inputDecoration(
-                    hint: 'Masukkan kata sandi',
-                    icon: Icons.lock_outline,
-                  ).copyWith(
-                    suffixIcon: IconButton(
-                      onPressed: () {
-                        setState(() {
-                          obscurePassword = !obscurePassword;
-                        });
-                      },
-                      icon: Icon(
-                        obscurePassword
-                            ? Icons.visibility_off_outlined
-                            : Icons.visibility_outlined,
-                        color: sageGreen,
-                        size: 19,
+                  decoration:
+                      inputDecoration(
+                        hint: 'Masukkan kata sandi',
+                        icon: Icons.lock_outline,
+                      ).copyWith(
+                        suffixIcon: IconButton(
+                          onPressed: () {
+                            setState(() {
+                              obscurePassword = !obscurePassword;
+                            });
+                          },
+                          icon: Icon(
+                            obscurePassword
+                                ? Icons.visibility_off_outlined
+                                : Icons.visibility_outlined,
+                            color: sageGreen,
+                            size: 19,
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'Kata sandi wajib diisi';
@@ -527,10 +500,7 @@ class _LoginPageState extends State<LoginPage> {
                       padding: EdgeInsets.symmetric(horizontal: 12),
                       child: Text(
                         'atau',
-                        style: TextStyle(
-                          color: Colors.black45,
-                          fontSize: 11,
-                        ),
+                        style: TextStyle(color: Colors.black45, fontSize: 11),
                       ),
                     ),
                     Expanded(child: Divider(color: sageMist)),
@@ -574,10 +544,7 @@ class _LoginPageState extends State<LoginPage> {
         const Center(
           child: Text(
             'SIMKAS - Manajemen Keuangan Pribadi',
-            style: TextStyle(
-              fontSize: 11,
-              color: Colors.black54,
-            ),
+            style: TextStyle(fontSize: 11, color: Colors.black54),
           ),
         ),
       ],
@@ -626,9 +593,7 @@ class _RegisterPageState extends State<RegisterPage> {
       final response = await supabase.auth.signUp(
         email: emailController.text.trim(),
         password: passwordController.text,
-        data: {
-          'full_name': nameController.text.trim(),
-        },
+        data: {'full_name': nameController.text.trim()},
       );
 
       if (!mounted) return;
@@ -637,9 +602,8 @@ class _RegisterPageState extends State<RegisterPage> {
         Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(
-            builder: (_) => LocationPage(
-              onContinue: () => const DashboardPage(),
-            ),
+            builder: (_) =>
+                LocationPage(onContinue: () => const DashboardPage()),
           ),
           (route) => false,
         );
@@ -660,10 +624,7 @@ class _RegisterPageState extends State<RegisterPage> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(e.message),
-          backgroundColor: errorRed,
-        ),
+        SnackBar(content: Text(e.message), backgroundColor: errorRed),
       );
     } catch (e) {
       if (!mounted) return;
@@ -691,10 +652,7 @@ class _RegisterPageState extends State<RegisterPage> {
         elevation: 0,
         title: const Text(
           'Buat Akun SIMKAS',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: primaryGreen,
-          ),
+          style: TextStyle(fontWeight: FontWeight.bold, color: primaryGreen),
         ),
       ),
       body: SafeArea(
@@ -719,10 +677,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   const SizedBox(height: 8),
                   const Text(
                     'Buat akun untuk menggunakan SIMKAS.',
-                    style: TextStyle(
-                      color: Colors.black54,
-                      fontSize: 12,
-                    ),
+                    style: TextStyle(color: Colors.black54, fontSize: 12),
                   ),
                   const SizedBox(height: 25),
                   Container(
@@ -745,8 +700,7 @@ class _RegisterPageState extends State<RegisterPage> {
                               icon: Icons.person_outline,
                             ),
                             validator: (value) {
-                              if (value == null ||
-                                  value.trim().isEmpty) {
+                              if (value == null || value.trim().isEmpty) {
                                 return 'Nama wajib diisi';
                               }
                               return null;
@@ -775,25 +729,25 @@ class _RegisterPageState extends State<RegisterPage> {
                           TextFormField(
                             controller: passwordController,
                             obscureText: obscurePassword,
-                            decoration: inputDecoration(
-                              hint: 'Minimal 6 karakter',
-                              icon: Icons.lock_outline,
-                            ).copyWith(
-                              suffixIcon: IconButton(
-                                onPressed: () {
-                                  setState(() {
-                                    obscurePassword =
-                                        !obscurePassword;
-                                  });
-                                },
-                                icon: Icon(
-                                  obscurePassword
-                                      ? Icons.visibility_off_outlined
-                                      : Icons.visibility_outlined,
-                                  color: sageGreen,
+                            decoration:
+                                inputDecoration(
+                                  hint: 'Minimal 6 karakter',
+                                  icon: Icons.lock_outline,
+                                ).copyWith(
+                                  suffixIcon: IconButton(
+                                    onPressed: () {
+                                      setState(() {
+                                        obscurePassword = !obscurePassword;
+                                      });
+                                    },
+                                    icon: Icon(
+                                      obscurePassword
+                                          ? Icons.visibility_off_outlined
+                                          : Icons.visibility_outlined,
+                                      color: sageGreen,
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ),
                             validator: (value) {
                               if (value == null || value.length < 6) {
                                 return 'Password minimal 6 karakter';
@@ -806,25 +760,25 @@ class _RegisterPageState extends State<RegisterPage> {
                           TextFormField(
                             controller: confirmController,
                             obscureText: obscureConfirm,
-                            decoration: inputDecoration(
-                              hint: 'Ulangi kata sandi',
-                              icon: Icons.lock_reset_outlined,
-                            ).copyWith(
-                              suffixIcon: IconButton(
-                                onPressed: () {
-                                  setState(() {
-                                    obscureConfirm =
-                                        !obscureConfirm;
-                                  });
-                                },
-                                icon: Icon(
-                                  obscureConfirm
-                                      ? Icons.visibility_off_outlined
-                                      : Icons.visibility_outlined,
-                                  color: sageGreen,
+                            decoration:
+                                inputDecoration(
+                                  hint: 'Ulangi kata sandi',
+                                  icon: Icons.lock_reset_outlined,
+                                ).copyWith(
+                                  suffixIcon: IconButton(
+                                    onPressed: () {
+                                      setState(() {
+                                        obscureConfirm = !obscureConfirm;
+                                      });
+                                    },
+                                    icon: Icon(
+                                      obscureConfirm
+                                          ? Icons.visibility_off_outlined
+                                          : Icons.visibility_outlined,
+                                      color: sageGreen,
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ),
                             validator: (value) {
                               if (value != passwordController.text) {
                                 return 'Kata sandi tidak sama';
@@ -843,8 +797,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 foregroundColor: Colors.white,
                                 elevation: 0,
                                 shape: RoundedRectangleBorder(
-                                  borderRadius:
-                                      BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
                               ),
                               child: isLoading
@@ -918,21 +871,11 @@ InputDecoration inputDecoration({
 }) {
   return InputDecoration(
     hintText: hint,
-    hintStyle: const TextStyle(
-      fontSize: 11,
-      color: Colors.black38,
-    ),
-    prefixIcon: Icon(
-      icon,
-      size: 18,
-      color: sageGreen,
-    ),
+    hintStyle: const TextStyle(fontSize: 11, color: Colors.black38),
+    prefixIcon: Icon(icon, size: 18, color: sageGreen),
     filled: true,
     fillColor: warmCream,
-    contentPadding: const EdgeInsets.symmetric(
-      horizontal: 12,
-      vertical: 14,
-    ),
+    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(10),
       borderSide: BorderSide.none,
@@ -943,10 +886,7 @@ InputDecoration inputDecoration({
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(10),
-      borderSide: const BorderSide(
-        color: primaryGreen,
-        width: 1.5,
-      ),
+      borderSide: const BorderSide(color: primaryGreen, width: 1.5),
     ),
     errorBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(10),
@@ -989,8 +929,18 @@ class _DashboardPageState extends State<DashboardPage> {
   double monthlyExpense = 0;
 
   final List<String> monthNames = const [
-    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    'Januari',
+    'Februari',
+    'Maret',
+    'April',
+    'Mei',
+    'Juni',
+    'Juli',
+    'Agustus',
+    'September',
+    'Oktober',
+    'November',
+    'Desember',
   ];
 
   @override
@@ -1005,17 +955,7 @@ class _DashboardPageState extends State<DashboardPage> {
     return double.tryParse(value.toString()) ?? 0;
   }
 
-  String money(num value) {
-    final raw = value.round().toString();
-    final result = StringBuffer();
-    for (int i = 0; i < raw.length; i++) {
-      result.write(raw[i]);
-      final remaining = raw.length - i - 1;
-      if (remaining > 0 && remaining % 3 == 0) result.write('.');
-    }
-    return 'Rp ${result.toString()}';
-  }
-
+  String money(num value) => rupiah(value);
   DateTime? parseDate(dynamic value) {
     if (value == null) return null;
     return DateTime.tryParse(value.toString());
@@ -1027,6 +967,39 @@ class _DashboardPageState extends State<DashboardPage> {
     return '${date.day} ${monthNames[date.month - 1]} ${date.year}';
   }
 
+  Buku buku = Buku({});
+  Future<void> buka(Widget layar) async {
+    final ok = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => layar),
+    );
+    if (!mounted || ok != true) return;
+    setState(() {
+      currentNavIndex = 0;
+      selectedFilter = 'Semua';
+    });
+    await loadDashboard();
+    if (mounted && loadError == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Data berhasil diperbarui.')),
+      );
+    }
+  }
+
+  Future<void> catat([String jenis = keluar]) async {
+    if (isLoading || loadError != null) return;
+    if (buku.dompet.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Buat dompet pertama untuk mencatat transaksi.'),
+        ),
+      );
+      await buka(FormKas(buku, tabel: 'dompet'));
+      if (!mounted || loadError != null || buku.dompet.isEmpty) return;
+    }
+    await buka(FormKas(buku, awal: jenis));
+  }
+
   Future<void> loadDashboard() async {
     if (mounted) {
       setState(() {
@@ -1036,111 +1009,28 @@ class _DashboardPageState extends State<DashboardPage> {
     }
 
     try {
-      final walletRows = List<Map<String, dynamic>>.from(
-        await supabase.from('dompet').select().order('dibuat_pada'),
-      );
-      final transactionRows = List<Map<String, dynamic>>.from(
-        await supabase
-            .from('transaksi')
-            .select()
-            .order('tanggal', ascending: false)
-            .order('dibuat_pada', ascending: false),
-      );
-      final categoryRows = List<Map<String, dynamic>>.from(
-        await supabase.from('kategori').select(),
-      );
-      final targetRows = List<Map<String, dynamic>>.from(
-        await supabase
-            .from('target_tabungan')
-            .select()
-            .order('dibuat_pada', ascending: false),
-      );
-      final depositRows = List<Map<String, dynamic>>.from(
-        await supabase.from('setoran_target').select(),
-      );
-
-      final now = DateTime.now();
-      final thisMonth = DateTime(now.year, now.month, 1);
-
-      final newCategoryNames = <String, String>{};
-      for (final row in categoryRows) {
-        newCategoryNames[row['id'].toString()] =
-            (row['nama'] ?? 'Kategori').toString();
+      final b = await bacaBuku(supabase);
+      final month = perBulan(b.transaksi, DateTime.now());
+      final deposits = <String, double>{};
+      for (final d in b.setoran) {
+        final id = d['id_target'] as String;
+        deposits[id] = (deposits[id] ?? 0) + toDouble(d['nominal']);
       }
-
-      final newWalletBalances = <String, double>{};
-      for (final wallet in walletRows) {
-        final id = wallet['id'].toString();
-        newWalletBalances[id] = toDouble(wallet['saldo_awal']);
-      }
-
-      double income = 0;
-      double expense = 0;
-
-      for (final transaction in transactionRows) {
-        final type = (transaction['jenis'] ?? '').toString();
-        final amount = toDouble(transaction['nominal']);
-        final sourceWallet = transaction['id_dompet']?.toString();
-        final destinationWallet =
-            transaction['id_dompet_tujuan']?.toString();
-        final transactionDate = parseDate(transaction['tanggal']);
-
-        if (transactionDate != null &&
-            !transactionDate.isBefore(thisMonth) &&
-            transactionDate.year == now.year &&
-            transactionDate.month == now.month) {
-          if (type == 'pemasukan') income += amount;
-          if (type == 'pengeluaran') expense += amount;
-        }
-
-        if (type == 'pemasukan' && sourceWallet != null) {
-          newWalletBalances[sourceWallet] =
-              (newWalletBalances[sourceWallet] ?? 0) + amount;
-        } else if (type == 'pengeluaran' && sourceWallet != null) {
-          newWalletBalances[sourceWallet] =
-              (newWalletBalances[sourceWallet] ?? 0) - amount;
-        } else if (type == 'transfer') {
-          if (sourceWallet != null) {
-            newWalletBalances[sourceWallet] =
-                (newWalletBalances[sourceWallet] ?? 0) - amount;
-          }
-          if (destinationWallet != null) {
-            newWalletBalances[destinationWallet] =
-                (newWalletBalances[destinationWallet] ?? 0) + amount;
-          }
-        }
-      }
-
-      final newTargetDeposits = <String, double>{};
-      for (final deposit in depositRows) {
-        final targetId = deposit['id_target']?.toString();
-        if (targetId != null) {
-          newTargetDeposits[targetId] =
-              (newTargetDeposits[targetId] ?? 0) +
-              toDouble(deposit['nominal']);
-        }
-      }
-
-      final sortedTransactions = [...transactionRows];
-      sortedTransactions.sort((a, b) {
-        final dateA = parseDate(a['tanggal']) ?? DateTime(2000);
-        final dateB = parseDate(b['tanggal']) ?? DateTime(2000);
-        return dateB.compareTo(dateA);
-      });
-
       if (!mounted) return;
       setState(() {
-        wallets = walletRows;
-        recentTransactions = sortedTransactions.take(8).toList();
-        targets = targetRows;
-        targetDepositRows = depositRows;
-        categoryNames = newCategoryNames;
-        walletBalances = newWalletBalances;
-        targetDeposits = newTargetDeposits;
-        monthlyIncome = income;
-        monthlyExpense = expense;
-        totalBalance =
-            newWalletBalances.values.fold<double>(0, (sum, value) => sum + value);
+        buku = b;
+        wallets = b.dompet;
+        recentTransactions = b.transaksi;
+        targets = b.target;
+        targetDepositRows = b.setoran;
+        categoryNames = b.nama;
+        walletBalances = b.balances.map((id, n) => MapEntry(id, n.toDouble()));
+        targetDeposits = deposits;
+        monthlyIncome = jumlah(month, masuk).toDouble();
+        monthlyExpense = jumlah(month, keluar).toDouble();
+        totalBalance = b.balances.values
+            .fold<int>(0, (sum, n) => sum + n)
+            .toDouble();
         isLoading = false;
       });
     } catch (e) {
@@ -1205,8 +1095,8 @@ class _DashboardPageState extends State<DashboardPage> {
   @override
   Widget build(BuildContext context) {
     final user = supabase.auth.currentUser;
-    final fullName =
-        (user?.userMetadata?['full_name'] ?? 'Pengguna').toString();
+    final fullName = (user?.userMetadata?['full_name'] ?? 'Pengguna')
+        .toString();
     final firstName = fullName.trim().split(' ').first;
     final now = DateTime.now();
 
@@ -1217,82 +1107,92 @@ class _DashboardPageState extends State<DashboardPage> {
       extendBody: true,
       body: SafeArea(
         bottom: false,
-        child: currentNavIndex == 4
+        child: currentNavIndex == 4 && !isLoading && loadError == null
             ? PengaturanView(
+                onKelola: (t) => buka(Kelola(buku, t)),
                 supabase: supabase,
                 onLogout: logout,
               )
             : isLoading
-                ? const Center(
-                    child: CircularProgressIndicator(color: primaryGreen),
-                  )
-                : loadError != null
-                    ? RefreshIndicator(
-                        color: primaryGreen,
-                        onRefresh: loadDashboard,
-                        child: SingleChildScrollView(
-                          physics: const AlwaysScrollableScrollPhysics(),
-                          child: SizedBox(
-                            height: MediaQuery.of(context).size.height * 0.8,
-                            child: _buildError(),
-                          ),
-                        ),
-                      )
-                    : currentNavIndex == 3
-                        ? TargetTabunganView(
-                            supabase: supabase,
-                            targets: targets,
-                            deposits: targetDepositRows,
-                            wallets: wallets,
-                            targetDeposits: targetDeposits,
-                            onRefresh: loadDashboard,
-                            onLogout: logout,
-                            formatMoney: money,
-                            toDouble: toDouble,
-                          )
-                        : RefreshIndicator(
-                        color: primaryGreen,
-                        onRefresh: loadDashboard,
-                        child: SingleChildScrollView(
-                          physics: const AlwaysScrollableScrollPhysics(),
-                          padding: const EdgeInsets.fromLTRB(18, 12, 18, 112),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              _buildHeader(firstName, now),
-                              const SizedBox(height: 18),
-                              _buildBalanceCard(),
-                              const SizedBox(height: 22),
-                              _buildSectionTitle(
-                                'Sumber Dana',
-                                trailing: '${wallets.length} Dompet Aktif',
-                              ),
-                              const SizedBox(height: 11),
-                              _buildWallets(),
-                              const SizedBox(height: 23),
-                              _buildSectionTitle(
-                                'Target Tabungan',
-                                action: 'Lihat Semua',
-                                onAction: () =>
-                                    setState(() => currentNavIndex = 3),
-                              ),
-                              const SizedBox(height: 11),
-                              _buildTargets(),
-                              const SizedBox(height: 23),
-                              _buildSectionTitle(
-                                'Transaksi Terbaru',
-                                action: 'Lihat Semua',
-                                onAction: () =>
-                                    _showComingSoon('Riwayat transaksi'),
-                              ),
-                              const SizedBox(height: 10),
-                              _buildTransactionFilters(),
-                              const SizedBox(height: 8),
-                              _buildTransactions(),
-                            ],
-                          ),
-                        ),
+            ? const Center(
+                child: CircularProgressIndicator(color: primaryGreen),
+              )
+            : loadError != null
+            ? RefreshIndicator(
+                color: primaryGreen,
+                onRefresh: loadDashboard,
+                child: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  child: SizedBox(
+                    height: MediaQuery.of(context).size.height * 0.8,
+                    child: _buildError(),
+                  ),
+                ),
+              )
+            : currentNavIndex == 1
+            ? Grafik(buku, loadDashboard)
+            : currentNavIndex == 3
+            ? TargetTabunganView(
+                supabase: supabase,
+                targets: targets,
+                deposits: targetDepositRows,
+                wallets: wallets,
+                targetDeposits: targetDeposits,
+                onRefresh: loadDashboard,
+                onLogout: logout,
+                formatMoney: money,
+                toDouble: toDouble,
+              )
+            : RefreshIndicator(
+                color: primaryGreen,
+                onRefresh: loadDashboard,
+                child: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(18, 12, 18, 112),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildHeader(firstName, now),
+                      const SizedBox(height: 18),
+                      _buildBalanceCard(),
+                      const SizedBox(height: 22),
+                      _buildSectionTitle(
+                        'Sumber Dana',
+                        action: '${wallets.length} aktif · Kelola +',
+                        onAction: () => buka(Kelola(buku, 'dompet')),
                       ),
+                      const SizedBox(height: 11),
+                      _buildWallets(),
+                      jarak,
+                      _buildSectionTitle(
+                        'Anggaran bulan ini',
+                        action: 'Kelola',
+                        onAction: () => buka(Kelola(buku, 'anggaran')),
+                      ),
+                      const SizedBox(height: 10),
+                      batas(buku, now),
+                      const SizedBox(height: 23),
+                      _buildSectionTitle(
+                        'Target Tabungan',
+                        action: 'Lihat Semua',
+                        onAction: () => setState(() => currentNavIndex = 3),
+                      ),
+                      const SizedBox(height: 11),
+                      _buildTargets(),
+                      const SizedBox(height: 23),
+                      _buildSectionTitle(
+                        'Transaksi Terbaru',
+                        action: 'Lihat Semua',
+                        onAction: () => buka(Riwayat(buku)),
+                      ),
+                      const SizedBox(height: 10),
+                      _buildTransactionFilters(),
+                      const SizedBox(height: 8),
+                      _buildTransactions(),
+                    ],
+                  ),
+                ),
+              ),
       ),
       bottomNavigationBar: _buildBottomNavigation(),
     );
@@ -1381,7 +1281,10 @@ class _DashboardPageState extends State<DashboardPage> {
           onSelected: (value) {
             if (value == 'logout') logout();
           },
-          icon: const Icon(Icons.notifications_none_rounded, color: primaryGreen),
+          icon: const Icon(
+            Icons.notifications_none_rounded,
+            color: primaryGreen,
+          ),
           itemBuilder: (context) => const [
             PopupMenuItem(
               value: 'logout',
@@ -1454,20 +1357,26 @@ class _DashboardPageState extends State<DashboardPage> {
           Row(
             children: [
               Expanded(
-                child: _summaryBox(
-                  title: 'Pemasukan',
-                  amount: monthlyIncome,
-                  icon: Icons.south_west_rounded,
-                  amountColor: primaryGreen,
+                child: InkWell(
+                  onTap: () => catat('pemasukan'),
+                  child: _summaryBox(
+                    title: 'Pemasukan bulan ini',
+                    amount: monthlyIncome,
+                    icon: Icons.south_west_rounded,
+                    amountColor: primaryGreen,
+                  ),
                 ),
               ),
               const SizedBox(width: 9),
               Expanded(
-                child: _summaryBox(
-                  title: 'Pengeluaran',
-                  amount: monthlyExpense,
-                  icon: Icons.north_east_rounded,
-                  amountColor: errorRed,
+                child: InkWell(
+                  onTap: () => catat('pengeluaran'),
+                  child: _summaryBox(
+                    title: 'Pengeluaran bulan ini',
+                    amount: monthlyExpense,
+                    icon: Icons.north_east_rounded,
+                    amountColor: errorRed,
+                  ),
                 ),
               ),
             ],
@@ -1496,7 +1405,12 @@ class _DashboardPageState extends State<DashboardPage> {
             children: [
               Icon(icon, size: 13, color: amountColor),
               const SizedBox(width: 4),
-              Text(title, style: const TextStyle(fontSize: 9, color: Colors.black54)),
+              Expanded(
+                child: Text(
+                  title,
+                  style: const TextStyle(fontSize: 10, color: Colors.black54),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 4),
@@ -1536,7 +1450,10 @@ class _DashboardPageState extends State<DashboardPage> {
           ),
         ),
         if (trailing != null)
-          Text(trailing, style: const TextStyle(fontSize: 9, color: Colors.black54)),
+          Text(
+            trailing,
+            style: const TextStyle(fontSize: 9, color: Colors.black54),
+          ),
         if (action != null)
           TextButton(
             onPressed: onAction,
@@ -1554,7 +1471,9 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildWallets() {
     if (wallets.isEmpty) {
-      return _emptyCard('Belum ada dompet. Tambahkan dompet untuk melihat sumber dana.');
+      return _emptyCard(
+        'Belum ada dompet. Tambahkan dompet untuk melihat sumber dana.',
+      );
     }
 
     return SizedBox(
@@ -1587,7 +1506,10 @@ class _DashboardPageState extends State<DashboardPage> {
                       child: Text(
                         walletTypeLabel(type),
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 9, color: Colors.black54),
+                        style: const TextStyle(
+                          fontSize: 9,
+                          color: Colors.black54,
+                        ),
                       ),
                     ),
                   ],
@@ -1597,7 +1519,10 @@ class _DashboardPageState extends State<DashboardPage> {
                   (wallet['nama'] ?? 'Dompet').toString(),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600),
+                  style: const TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 const SizedBox(height: 2),
                 FittedBox(
@@ -1622,7 +1547,9 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildTargets() {
     if (targets.isEmpty) {
-      return _emptyCard('Belum ada target tabungan. Target yang kamu buat akan tampil di sini.');
+      return _emptyCard(
+        'Belum ada target tabungan. Target yang kamu buat akan tampil di sini.',
+      );
     }
 
     return Column(
@@ -1655,7 +1582,11 @@ class _DashboardPageState extends State<DashboardPage> {
                       color: warmCream,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.savings_outlined, color: warmGold, size: 17),
+                    child: const Icon(
+                      Icons.savings_outlined,
+                      color: warmGold,
+                      size: 17,
+                    ),
                   ),
                   const SizedBox(width: 9),
                   Expanded(
@@ -1666,18 +1597,27 @@ class _DashboardPageState extends State<DashboardPage> {
                           (target['nama'] ?? 'Target tabungan').toString(),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           '${money(saved)} / ${money(targetAmount)}',
-                          style: const TextStyle(fontSize: 9, color: Colors.black54),
+                          style: const TextStyle(
+                            fontSize: 9,
+                            color: Colors.black54,
+                          ),
                         ),
                       ],
                     ),
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: warmCream,
                       borderRadius: BorderRadius.circular(12),
@@ -1713,7 +1653,7 @@ class _DashboardPageState extends State<DashboardPage> {
   Widget _buildTransactionFilters() {
     return Wrap(
       spacing: 6,
-      children: ['Semua', 'Pengeluaran', 'Pemasukan'].map((filter) {
+      children: ['Semua', 'Pengeluaran', 'Pemasukan', 'Transfer'].map((filter) {
         final selected = selectedFilter == filter;
         return ChoiceChip(
           label: Text(filter, style: const TextStyle(fontSize: 9)),
@@ -1734,93 +1674,36 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   Widget _buildTransactions() {
-    final items = filteredTransactions;
+    final items = filteredTransactions.take(8);
     if (items.isEmpty) {
-      return _emptyCard('Belum ada transaksi pada kategori ini.');
+      return _emptyCard('Belum ada transaksi pada filter ini.');
     }
-
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: sageMist),
-      ),
-      child: Column(
-        children: items.map((transaction) {
-          final type = (transaction['jenis'] ?? '').toString();
-          final amount = toDouble(transaction['nominal']);
-          final isIncome = type == 'pemasukan';
-          final isTransfer = type == 'transfer';
-          final categoryId = transaction['id_kategori']?.toString();
-          final category = categoryNames[categoryId] ??
-              (isTransfer ? 'Transfer Dompet' : 'Transaksi');
-          final walletId = transaction['id_dompet']?.toString();
-          final wallet = wallets.cast<Map<String, dynamic>?>().firstWhere(
-                (item) => item?['id']?.toString() == walletId,
-                orElse: () => null,
-              );
-          final walletName = wallet?['nama']?.toString() ?? 'Dompet';
-          final title = (transaction['catatan']?.toString().trim().isNotEmpty ?? false)
-              ? transaction['catatan'].toString()
-              : category;
-
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            child: Row(
-              children: [
-                Container(
-                  width: 34,
-                  height: 34,
-                  decoration: BoxDecoration(
-                    color: isIncome ? sageMist : warmCream,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Icon(
-                    isIncome
-                        ? Icons.south_west_rounded
-                        : isTransfer
-                            ? Icons.swap_horiz_rounded
-                            : Icons.north_east_rounded,
-                    color: isIncome ? primaryGreen : warmGold,
-                    size: 17,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        '$walletName • ${dateLabel(transaction['tanggal'])}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 8, color: Colors.black54),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  '${isIncome ? '+' : isTransfer ? '' : '-'}${money(amount)}',
-                  style: TextStyle(
-                    color: isIncome ? primaryGreen : isTransfer ? warmGold : errorRed,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 10,
-                  ),
-                ),
-              ],
+    return panel([
+      for (final r in items)
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          onTap: () => buka(FormKas(buku, row: r)),
+          title: Text(
+            buku.judul(r),
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+          subtitle: Text("${dateLabel(r['tanggal'])} · ${r['catatan'] ?? ''}"),
+          trailing: Text(
+            "${r['jenis'] == masuk
+                ? '+'
+                : r['jenis'] == keluar
+                ? '-'
+                : ''}${money(r['nominal'])}",
+            style: TextStyle(
+              color: r['jenis'] == masuk
+                  ? primaryGreen
+                  : r['jenis'] == keluar
+                  ? errorRed
+                  : warmGold,
             ),
-          );
-        }).toList(),
-      ),
-    );
+          ),
+        ),
+    ]);
   }
 
   Widget _emptyCard(String message) {
@@ -1844,28 +1727,12 @@ class _DashboardPageState extends State<DashboardPage> {
     return SimkasFloatingNavBar(
       selectedIndex: currentNavIndex,
       onDestinationSelected: (index) {
-        if (index == 0) {
-          setState(() => currentNavIndex = 0);
-        } else if (index == 1) {
-          _showComingSoon('Grafik keuangan');
-        } else if (index == 2) {
-          _showComingSoon('Catat transaksi');
-        } else if (index == 3) {
-          setState(() => currentNavIndex = 3);
-        } else if (index == 4) {
-          setState(() => currentNavIndex = 4);
+        if (index == 2) {
+          catat();
+          return;
         }
+        setState(() => currentNavIndex = index);
       },
-    );
-  }
-
-  void _showComingSoon(String feature) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('$feature akan kita aktifkan pada tahap berikutnya.'),
-        duration: const Duration(seconds: 2),
-        backgroundColor: primaryGreen,
-      ),
     );
   }
 }

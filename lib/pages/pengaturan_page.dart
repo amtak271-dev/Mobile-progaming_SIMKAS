@@ -5,6 +5,7 @@ import '../widgets/simkas_shell.dart';
 
 /// Pengaturan screen implemented directly from Stitch Pengaturan.html.
 class PengaturanView extends StatefulWidget {
+  final ValueChanged<String>? onKelola;
   final SupabaseClient supabase;
   final Future<void> Function() onLogout;
   final String? overrideName;
@@ -15,6 +16,7 @@ class PengaturanView extends StatefulWidget {
 
   const PengaturanView({
     super.key,
+    this.onKelola,
     required this.supabase,
     required this.onLogout,
     this.overrideName,
@@ -41,12 +43,12 @@ class _PengaturanViewState extends State<PengaturanView> {
   void initState() {
     super.initState();
     final meta = widget.supabase.auth.currentUser?.userMetadata;
-    _savedPhone =
-        (widget.overridePhone ?? meta?['phone_number'] ?? '').toString().trim();
-    _savedOccupation =
-        (widget.overrideOccupation ?? meta?['occupation'] ?? '')
-            .toString()
-            .trim();
+    _savedPhone = (widget.overridePhone ?? meta?['phone_number'] ?? '')
+        .toString()
+        .trim();
+    _savedOccupation = (widget.overrideOccupation ?? meta?['occupation'] ?? '')
+        .toString()
+        .trim();
     _phoneController.text = _savedPhone;
     _occupationController.text = _savedOccupation;
   }
@@ -66,7 +68,9 @@ class _PengaturanViewState extends State<PengaturanView> {
         .toList();
     if (parts.isEmpty) return 'S';
     if (parts.length == 1) {
-      return parts.first.substring(0, parts.first.length >= 2 ? 2 : 1).toUpperCase();
+      return parts.first
+          .substring(0, parts.first.length >= 2 ? 2 : 1)
+          .toUpperCase();
     }
     return '${parts.first[0]}${parts[1][0]}'.toUpperCase();
   }
@@ -124,11 +128,12 @@ class _PengaturanViewState extends State<PengaturanView> {
   Widget build(BuildContext context) {
     final palette = SimkasPalette.of(context);
     final user = widget.supabase.auth.currentUser;
-    final fullName = (widget.overrideName ??
-            user?.userMetadata?['full_name'] ??
-            'Pengguna SIMKAS')
-        .toString()
-        .trim();
+    final fullName =
+        (widget.overrideName ??
+                user?.userMetadata?['full_name'] ??
+                'Pengguna SIMKAS')
+            .toString()
+            .trim();
     final email = (widget.overrideEmail ?? user?.email ?? '-').toString();
     final initials = _initialsFrom(fullName);
     final hasOptionalData =
@@ -156,6 +161,13 @@ class _PengaturanViewState extends State<PengaturanView> {
                 hasOptionalData: hasOptionalData,
               ),
               const SizedBox(height: 24),
+              if (widget.onKelola != null)
+                for (final t in ['dompet', 'kategori', 'anggaran'])
+                  ListTile(
+                    title: Text('Kelola $t'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => widget.onKelola!(t),
+                  ),
               _buildThemeSection(palette),
               const SizedBox(height: 24),
               _buildInfoSection(palette),
